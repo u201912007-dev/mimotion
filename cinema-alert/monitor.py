@@ -123,9 +123,10 @@ def run(mode):
     def maoyan(): return parse(fetch(),now.date())
     from taopiaopiao import check
     from dongfang import check as check_dongfang
+    from cfc import check as check_cfc
     matches, errors, health = [], [], {}
-    with ThreadPoolExecutor(3) as pool:
-        jobs = {"猫眼":pool.submit(maoyan), "淘票票":pool.submit(check,now.date(),DAY), "东方福利网":pool.submit(check_dongfang,now.date(),DAY)}
+    with ThreadPoolExecutor(4) as pool:
+        jobs = {"猫眼":pool.submit(maoyan), "淘票票":pool.submit(check,now.date(),DAY), "东方福利网":pool.submit(check_dongfang,now.date(),DAY), "中影电影通":pool.submit(check_cfc,now.date(),DAY)}
         for source, job in jobs.items():
             try:
                 items, count = job.result()
