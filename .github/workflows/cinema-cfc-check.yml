@@ -15,7 +15,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import socket, urllib.request
-          for host in ['www.cfc.com.cn','cfc.com.cn']:
+          for host in ['m.cfc.com.cn']:
               print(host, sorted({x[4][0] for x in socket.getaddrinfo(host,443)}), flush=True)
               try:
                   with urllib.request.urlopen('https://'+host+'/',timeout=12) as r:
