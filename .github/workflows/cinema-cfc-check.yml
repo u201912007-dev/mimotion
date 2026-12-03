@@ -1,0 +1,14 @@
+name: CFC connectivity check
+on:
+  push:
+    paths: ['.github/workflows/cinema-cfc-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 cinema-alert/cfc.py
